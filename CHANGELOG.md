@@ -1,6 +1,6 @@
 ## Upgrade from v0.21.0 -> v0.34.0
 * 对MacOS虚拟机的支持：需要QEMU在编译时包含vmxnet3和isa-applesmc这两种设备。kubevirt-v0.34.0自带的virt-launcher中的QEMU没有支持这两种设备，重新编译virt-launcher镜像，并在virt-controller的启动参数中指定virt-launcher镜像版本
-* 编译virt-launcher镜像：该镜像依赖于[libvirt镜像](https://github.com/lxs137/libvirt/tree/qemu-5.1.0)，在构建时将自带版本virt-launcher中的编译产物直接添加到新生成的libvirt镜像中即可
+* 编译virt-launcher镜像：该镜像依赖于[libvirt镜像](https://github.com/droidvirt/libvirt/tree/qemu-5.1.0)，在构建时将自带版本virt-launcher中的编译产物直接添加到新生成的libvirt镜像中即可
 ```Dockerfile
 FROM kubevirt/virt-launcher@sha256:9ac34444fa8aa08a70a3ccc2009766473bdd5ae706f75dddb36513d63f2eacb2 AS binary-base
 
